@@ -1,22 +1,23 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-
-
 function parseDetails(details) {
   return details.map((d) => {
     const colonIdx = d.indexOf(":");
     if (colonIdx === -1) return { key: "", val: d };
-    return { key: d.slice(0, colonIdx).trim(), val: d.slice(colonIdx + 1).trim() };
+    return {
+      key: d.slice(0, colonIdx).trim(),
+      val: d.slice(colonIdx + 1).trim(),
+    };
   });
 }
 
 export default function App() {
   const [recipientName, setRecipientName] = useState("");
   const [visible, setVisible] = useState(false);
- const {name} = useParams()
+  const { name } = useParams();
   useEffect(() => {
-const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
+    const capitalized = name && name.charAt(0).toUpperCase() + name.slice(1);
     console.log("URL param name:", capitalized);
     if (capitalized) setRecipientName(capitalized);
     setTimeout(() => setVisible(true), 80);
@@ -34,11 +35,28 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
         "Time: 12:00 PM",
         "Venue: Faculty of Computer Science",
       ],
-      message: "Your presence will mean so much to me as I celebrate this important milestone in my journey.",
+      message:
+        "Your presence will mean so much to me as I celebrate this important milestone in my journey.",
       closing: "Looking forward to celebrating with you!",
       signature: "Muhammed Awwal [Ghost]",
     };
   }
+  if (!name)
+    return (
+      <div className="app-wrapper">
+        <div className="bg-glow glow-1" />
+
+        <div className="bg-glow glow-2" />
+        <div
+          className="w-72"
+          style={{ opacity: visible ? 1 : 0, transition: "opacity 0.5s" }}
+        >
+          <div className="absolute z-50 flex items-center justify-center">
+            <p className="text-white">no message for you</p>
+          </div>
+        </div>
+      </div>
+    );
 
   const inv = generateInvitation(recipientName);
   const parsed = parseDetails(inv.details);
@@ -63,10 +81,23 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
   };
 
   const handleShare = async () => {
-    const text = [inv.greeting, "", inv.body, "", ...inv.details, "", inv.message, "", inv.closing, "", inv.signature].join("\n");
+    const text = [
+      inv.greeting,
+      "",
+      inv.body,
+      "",
+      ...inv.details,
+      "",
+      inv.message,
+      "",
+      inv.closing,
+      "",
+      inv.signature,
+    ].join("\n");
     if (navigator.share) {
-      try { await navigator.share({ title: "Sign-Out Ceremony Invitation", text }); }
-      catch {}
+      try {
+        await navigator.share({ title: "Sign-Out Ceremony Invitation", text });
+      } catch {}
     } else {
       handleCopy();
     }
@@ -74,13 +105,14 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
 
   return (
     <>
-
       <div className="app-wrapper">
         <div className="bg-glow glow-1" />
         <div className="bg-glow glow-2" />
 
-        <div className="card-container" style={{ opacity: visible ? 1 : 0, transition: "opacity 0.5s" }}>
-
+        <div
+          className="card-container"
+          style={{ opacity: visible ? 1 : 0, transition: "opacity 0.5s" }}
+        >
           {/* Recipient editor */}
           <div className="editor-panel">
             <span className="editor-label">Addressed to</span>
@@ -107,8 +139,12 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
                 <span className="monogram-text">MA</span>
               </div>
               <p className="eyebrow">Cordially Presents</p>
-              <h1 className="main-title">Sign-Out <em>Ceremony</em></h1>
-              <p className="sub-title">A celebration of milestones &amp; new horizons</p>
+              <h1 className="main-title">
+                Sign-Out <em>Ceremony</em>
+              </h1>
+              <p className="sub-title">
+                A celebration of milestones &amp; new horizons
+              </p>
             </div>
 
             <div className="divider">
@@ -144,7 +180,9 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
             <div className="signature-block">
               <p className="signature-label">With warm regards</p>
               {inv.signature.split("\n").map((line, i) => (
-                <p className="signature-name" key={i}>{line}</p>
+                <p className="signature-name" key={i}>
+                  {line}
+                </p>
               ))}
             </div>
           </div>
@@ -161,7 +199,6 @@ const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
               {copied ? "✓ Copied" : "Copy Invitation"}
             </button> */}
           </div>
-
         </div>
       </div>
     </>

@@ -1,16 +1,84 @@
-# React + Vite
+# Graduation Invitation App 🎓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personalized digital invitation application for my sign-out ceremony. This app dynamically generates beautiful invitation cards based on the recipient's name passed through the URL.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Personalized Invitations**: Each invitation is customized with the recipient's name
+- **Dynamic URL Routing**: Access personalized invitations via `/:name` route
+- **Beautiful UI**: Elegant card design with animated glows and texture effects
+- **Responsive Design**: Built with Tailwind CSS v4 for modern styling
+- **Copy/Share Functionality**: Recipients can easily copy or share their invitation
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19.2.0** - UI library
+- **Vite 7.3.1** - Build tool and dev server
+- **Tailwind CSS 4.1.18** - Utility-first CSS framework
+- **React Router DOM 7.13.0** - Client-side routing
+- **ESLint** - Code linting and quality
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Usage
+
+To view a personalized invitation, navigate to:
+```
+http://localhost:5173/{recipient-name}
+```
+
+For example: `http://localhost:5173/john` will generate an invitation addressed to "John"
+
+## Event Details
+
+- **Event**: Sign-Out Ceremony
+- **Date**: 19th February 2026
+- **Time**: 12:00 PM
+- **Venue**: Faculty of Computer Science
+- **Host**: Muhammed Awwal [Ghost]
+
+## Project Structure
+
+```
+Grad_invite/
+├── public/          # Static assets
+├── src/
+│   ├── App.jsx             # Main app with routing
+│   ├── InvitationPage.jsx  # Invitation card component
+│   ├── main.jsx            # App entry point
+│   └── index.css           # Global styles
+├── index.html
+├── package.json
+├── vite.config.js
+└── eslint.config.js
+```
+
+## License
+
+Private project - All rights reserved
