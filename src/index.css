@@ -1,0 +1,382 @@
+@import "tailwindcss";
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0d0a07;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    background: #0d0a07;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-1 {
+    width: 600px; height: 600px;
+    background: #c9a84c;
+    top: -200px; left: -200px;
+    animation: floatGlow 8s ease-in-out infinite alternate;
+  }
+  .glow-2 {
+    width: 400px; height: 400px;
+    background: #8b6914;
+    bottom: -100px; right: -100px;
+    animation: floatGlow 10s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes floatGlow {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.05); }
+  }
+
+  .card-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Editor Panel */
+  .editor-panel {
+    background: rgba(201, 168, 76, 0.06);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 4px;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .editor-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .editor-input {
+    flex: 1;
+    min-width: 180px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+    padding: 6px 0;
+    color: #f5e8c8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .editor-input:focus {
+    border-bottom-color: #c9a84c;
+  }
+  .editor-input::placeholder { color: rgba(201, 168, 76, 0.3); }
+
+  /* The Invitation Card */
+  .invitation-card {
+    background: linear-gradient(160deg, #1a140a 0%, #120e07 60%, #0f0b05 100%);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 2px;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(201, 168, 76, 0.06) inset,
+      0 40px 80px rgba(0,0,0,0.6),
+      0 0 120px rgba(201, 168, 76, 0.04);
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 48px; height: 48px;
+    border-color: rgba(201, 168, 76, 0.4);
+    border-style: solid;
+    border-width: 0;
+  }
+  .corner-tl { top: 18px; left: 18px; border-top-width: 1px; border-left-width: 1px; }
+  .corner-tr { top: 18px; right: 18px; border-top-width: 1px; border-right-width: 1px; }
+  .corner-bl { bottom: 18px; left: 18px; border-bottom-width: 1px; border-left-width: 1px; }
+  .corner-br { bottom: 18px; right: 18px; border-bottom-width: 1px; border-right-width: 1px; }
+
+  /* Subtle paper texture overlay */
+  .card-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(201, 168, 76, 0.012) 2px,
+        rgba(201, 168, 76, 0.012) 4px
+      );
+    pointer-events: none;
+  }
+
+  /* Header */
+  .card-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .monogram {
+    width: 64px; height: 64px;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .monogram::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-radius: 50%;
+  }
+  .monogram-text {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: #c9a84c;
+    letter-spacing: 0.05em;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 12px;
+  }
+
+  .main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: #f5e8c8;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .main-title em {
+    font-style: italic;
+    color: #c9a84c;
+  }
+
+  .sub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(245, 232, 200, 0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  }
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: #c9a84c;
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* Body */
+  .greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #f5e8c8;
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  .body-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: rgba(245, 232, 200, 0.75);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Details block */
+  .details-block {
+    background: rgba(201, 168, 76, 0.05);
+    border-left: 2px solid rgba(201, 168, 76, 0.4);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 5px 0;
+  }
+
+  .detail-key {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    opacity: 0.7;
+    white-space: nowrap;
+    min-width: 56px;
+  }
+
+  .detail-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: #f5e8c8;
+    font-weight: 300;
+  }
+
+  .closing-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(245, 232, 200, 0.6);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .outro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: rgba(245, 232, 200, 0.5);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  /* Signature */
+  .signature-block {
+    margin-top: 32px;
+    text-align: right;
+  }
+  .signature-label {
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    color: rgba(201, 168, 76, 0.4);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .signature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    font-weight: 300;
+    color: #c9a84c;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  /* Action area */
+  .action-area {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: #c9a84c;
+    color: #0d0a07;
+    border-color: #c9a84c;
+  }
+  .btn-primary:hover {
+    background: #d4b860;
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-primary.copied {
+    background: #5c8a5c;
+    border-color: #5c8a5c;
+    color: #e8f5e8;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(201, 168, 76, 0.6);
+    border-color: rgba(201, 168, 76, 0.2);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(201, 168, 76, 0.5);
+    color: #c9a84c;
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  @media (max-width: 540px) {
+    .invitation-card { padding: 40px 28px; }
+    .main-title { font-size: 32px; }
+    .editor-panel { flex-direction: column; align-items: flex-start; }
+    .action-area { justify-content: center; }
+  }
